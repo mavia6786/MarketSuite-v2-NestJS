@@ -1,0 +1,77 @@
+PASS  sign-up: invalid email -> 400
+PASS  sign-up: weak password -> 400
+PASS  sign-up: missing name -> 400
+PASS  sign-up: bad phone -> 400
+PASS  sign-up: valid -> token, Owner, no shop yet
+PASS  sign-up: same email again -> 409
+PASS  no shop yet -> shop pages refused (400 "set up a shop first")
+PASS  register-shop: wrong type -> 400
+PASS  register-shop: missing phone -> 400
+PASS  register-shop: invalid phone -> 400
+PASS  register-shop: missing city -> 400
+PASS  register-shop: invalid email -> 400
+PASS  register-shop: not signed in -> 401
+PASS  register-shop: valid -> shop with slug + store on
+PASS  register-shop: second shop for same owner -> 400
+PASS  new shop is visible in the public Store
+PASS  new shop gets default delivery settings
+PASS  new owner can open own products (empty)
+PASS  Shoes owner cannot use Clothes API (403)
+PASS  seeded owner logs in
+PASS  shop profile: empty name -> 400
+PASS  shop profile: invalid phone -> 400
+PASS  shop profile: type / isActive are ignored (whitelist)
+PASS  delivery: negative fee -> 400
+PASS  delivery: enabled must be boolean -> 400
+PASS  delivery: max days < min days -> 400
+PASS  storefront: non-boolean -> 400
+PASS  staff: missing name -> 400
+PASS  staff: invalid email -> 400
+PASS  staff: negative salary -> 400
+PASS  staff: bad joining date -> 400
+PASS  staff: valid -> 201
+PASS  salary pay: month 13 -> 400
+PASS  salary pay: missing amount -> 400
+PASS  advance: zero amount -> 400
+PASS  attendance: missing date -> 400
+PASS  attendance: valid -> 200
+PASS  supplier: missing company -> 400
+PASS  supplier: invalid phone -> 400
+PASS  supplier: valid -> 201
+PASS  purchase order: no supplier -> 400
+PASS  purchase order: negative quantity -> 400
+PASS  purchase order: valid -> 201
+PASS  supplier payment: 0 -> 400
+PASS  supplier payment: more than pending -> 400
+PASS  purchase order: status other than Confirmed -> 400
+PASS  expense: amount 0 -> 400
+PASS  expense: text amount -> 400
+PASS  expense: valid -> 201
+PASS  user: invalid email -> 400
+PASS  user: unknown role -> 400
+PASS  user: invalid phone -> 400
+PASS  product: missing name -> 400
+PASS  invalid id -> 400 (no crash)
+PASS  all four role users log in
+PASS  no token -> 401
+PASS  garbage token -> 401
+PASS  Cashier can list products
+PASS  Cashier cannot create a product (403)
+PASS  Cashier cannot add staff (403)
+PASS  Cashier cannot see finance (403)
+PASS  Cashier cannot manage users (403)
+PASS  Cashier cannot change delivery settings (403)
+PASS  StockManager can set stock
+PASS  StockManager cannot sell (403)
+PASS  StockManager cannot pay suppliers (403)
+PASS  Accountant can add an expense
+PASS  Accountant can pay a supplier
+PASS  Accountant cannot change stock (403)
+PASS  Accountant cannot create a supplier (403)
+PASS  Manager can add staff
+PASS  Manager cannot pay salaries (403)
+PASS  Manager cannot manage users (403)
+PASS  Manager cannot edit the shop profile (403)
+PASS  other shop's staff record is not reachable (404/400)
+
+75 passed, 0 failed

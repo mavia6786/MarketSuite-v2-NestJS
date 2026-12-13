@@ -1,0 +1,58 @@
+
+> marketsuite-api@2.0.0 test:unit
+> ts-node -T test/unit.ts
+
+PASS  money.add avoids float drift (0.1 + 0.2 = 0.3)
+PASS  money.sum of 10 x 0.1 = 1
+PASS  money.mul(19.99, 3) = 59.97
+PASS  money.pct(1000, 17) = 170
+PASS  money.pct rounds half-up to paisa: pct(0.05, 50) = 0.03
+PASS  money.round2(1.005) = 1.01 (epsilon-safe)
+PASS  money.sub(10, 9.99) = 0.01
+PASS  money.isMoney rejects 3 decimals / NaN
+PASS  password: too short rejected
+PASS  password: no digit rejected
+PASS  password: no letter rejected
+PASS  password: common rejected
+PASS  password: contains email name rejected
+PASS  password: good one accepted
+PASS  permissions: every role permission exists in PERMISSIONS
+PASS  permissions: Owner has everything
+PASS  permissions: only Owner can manage users / edit shop
+PASS  permissions: Cashier cannot refund / delete / see payroll / finance
+PASS  permissions: unknown/legacy role gets least privilege (Cashier)
+PASS  permissions: Owner is not assignable via API
+PASS  slug: "StepUp Shoe Store" -> stepup-shoe-store
+PASS  slug: accents, symbols and & are normalised
+PASS  slug: name with no latin letters falls back to "shop"
+PASS  slug: capped at 60 characters, no trailing hyphen
+PASS  slug: result always passes isValidSlug
+PASS  slug: isValidSlug rejects unsafe / non-canonical input
+PASS  aiInventory: normalizes Shoe and Clothing products to unified ML schema
+PASS  aiInventory: resolveRequestedVertical enforces shop-type isolation
+PASS  aiInventory: buildMlPayload strips invalid sale lines and matches active incoming orders
+PASS  variants: not sent -> null (keep existing), null -> [] (remove colours)
+PASS  variants: trims names, keeps stock, total = sum
+PASS  variants: duplicate (case-insensitive), empty, comma and negative stock rejected
+PASS  variants: at most 20 colours
+PASS  safeImage: http(s) and small data:image allowed; javascript:/svg/file dropped
+PASS  findVariant is case-insensitive
+PASS  delivery: defaults for shops without settings
+PASS  delivery: fee, free at/above freeAbove (0 = never free)
+PASS  delivery: empty city list = everywhere; otherwise case-insensitive match
+PASS  delivery: allowed status moves
+PASS  delivery: refused status moves
+PASS  delivery: rider fields validated
+PASS  public product: colours with picture + inStock, never raw stock / cost
+PASS  public shop: delivery info, no owner / email
+PASS  slug: uniqueSlug returns the base when free
+PASS  slug: uniqueSlug appends -2, -3 on collisions
+PASS  slug: uniqueSlug keeps the suffixed slug within the length cap
+
+46 unit checks passed
+
+> marketsuite-api@2.0.0 test:routes
+> ts-node -T test/route-coverage.ts
+
+131 routes found; 113 guarded by a permission / service token, 18 on the documented allow-list.
+PASS  every API route has an explicit permission or is on the allow-list

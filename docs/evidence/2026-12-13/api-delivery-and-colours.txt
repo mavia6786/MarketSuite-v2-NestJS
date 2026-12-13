@@ -1,0 +1,64 @@
+PASS  owners log in
+PASS  duplicate colour names rejected (400)
+PASS  negative colour stock rejected (400)
+PASS  unsafe colour picture rejected (400)
+PASS  create with 3 colours -> 201
+PASS  total stock = sum of colours (5+4+3=12)
+PASS  colour list + main picture derived from colours
+PASS  uploaded (data:) picture kept for a colour
+PASS  POS sale without colour -> 400 COLOR_REQUIRED
+PASS  POS sale above that colour stock -> 400 (Red has 3)
+PASS  POS sale with two colours of the same shoe -> 201
+PASS  bill lines keep the sold colour (canonical name)
+PASS  stock taken from those colours: Yellow 5->3, Red 3->2, Blue untouched, total 12->9
+PASS  refund puts stock back into the same colours
+PASS  stock correction without colour -> 400 COLOR_REQUIRED
+PASS  stock correction for Blue: 4->6, total 12->14
+PASS  editing a coloured product cannot overwrite the total stock
+PASS  purchase order with a colour line -> 201
+PASS  receiving it adds to Red only (3->8), total 14->19
+PASS  storefront on, shop has a slug
+PASS  owner saves delivery settings
+PASS  bad delivery settings rejected (max days < min days)
+PASS  Store sees delivery fee / free-above / ETA / cities
+PASS  Store product lists the colours, each with its own picture
+PASS  Store never shows exact stock numbers per colour (only inStock / low-stock hint)
+PASS  Store search finds by colour
+PASS  checkout without colour -> 400 COLOR_REQUIRED
+PASS  city not delivered to -> 400 CITY_NOT_SERVED
+PASS  checkout Blue x2 -> 201, server price used (client price ignored)
+PASS  delivery fee added below free-above (10000 < 12000 -> +250)
+PASS  order response carries the delivery estimate
+PASS  free delivery at/above free-above (15000 -> fee 0)
+PASS  checkout took the chosen colours: Blue 6->4, Red 8->5
+PASS  checkout above colour stock -> 400 INSUFFICIENT_STOCK
+PASS  customer tracks order: Pending, can cancel, ETA shown, no rider yet
+PASS  cancel with wrong phone -> 404
+PASS  customer cancels a Pending order -> Cancelled by Customer
+PASS  cancel puts Blue back (4->6)
+PASS  cancelling twice -> 400
+PASS  portal lists active orders with status counts
+PASS  order detail by id works
+PASS  cannot mark Pending order as Returned
+PASS  confirm -> 200
+PASS  customer can no longer cancel once confirmed
+PASS  bad rider phone rejected
+PASS  ship with rider details -> Shipped, dispatchedAt + expected date set
+PASS  cannot cancel a dispatched order
+PASS  cannot move back to Confirmed
+PASS  customer now sees rider name/phone and tracking number
+PASS  rider can be changed while on the way
+PASS  out for delivery -> attempt counted
+PASS  delivered -> sale created, COD collected
+PASS  the auto sale is COD, keeps colour Red and the real unit cost
+PASS  a delivered order is final
+PASS  rider cannot be edited after delivery
+PASS  returned parcel: status Returned, reason saved, Yellow stock back (+1)
+PASS  repeating Returned does not add stock again
+PASS  other shop cannot see or move this order
+PASS  clothes product with colours -> 201, total 5
+PASS  clothes bill with colour -> 201, White 2->0
+PASS  printed bill shows the colour column
+PASS  clothes bill without colour -> 400 COLOR_REQUIRED
+
+62 passed, 0 failed

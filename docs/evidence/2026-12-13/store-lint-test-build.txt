@@ -1,0 +1,36 @@
+
+> marketsuite-store@0.1.0 lint
+> eslint .
+
+
+> marketsuite-store@0.1.0 test
+> vitest run
+
+
+ RUN  v5.0.5 /tmp/work/MarketSuite/store
+
+
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+   Start at  13:35:29
+   Duration  2.47s (tests 67%, environment 22%, import 5%, setup 3%, transform 3%)
+
+
+> marketsuite-store@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v8.3.4 building client environment for production...
+transforming...
+✓ 1968 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                          1.09 kB │ gzip:   0.46 kB
+dist/assets/bricolage-grotesque-vietnamese-wght-normal-BUzh504Q.woff2    8.60 kB
+dist/assets/figtree-latin-ext-wght-normal-DCwSJGxG.woff2                10.28 kB
+dist/assets/bricolage-grotesque-latin-ext-wght-normal-CcLUaPy7.woff2    18.66 kB
+dist/assets/figtree-latin-wght-normal-D_ZTVpCC.woff2                    20.15 kB
+dist/assets/bricolage-grotesque-latin-wght-normal-DLoelf7F.woff2        41.34 kB
+dist/assets/index-CuoSTG7E.css                                          34.36 kB │ gzip:   7.31 kB
+dist/assets/index-rRxKo9jg.js                                          331.11 kB │ gzip: 100.78 kB
+
+✓ built in 840ms

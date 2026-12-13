@@ -1,0 +1,60 @@
+
+> shoestore-mern-client@1.0.0 test
+> vitest run
+
+
+ RUN  v2.1.9 /tmp/work/MarketSuite/management/client
+
+ ✓ src/__tests__/forms.test.js (7 tests) 4ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  13:35:35
+   Duration  222ms (transform 47ms, setup 0ms, collect 59ms, tests 4ms, environment 0ms, prepare 40ms)
+
+
+> shoestore-mern-client@1.0.0 build
+> vite build
+
+vite v5.4.21 building for production...
+transforming...
+✓ 141 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                 1.64 kB │ gzip:  0.77 kB
+dist/assets/FieldError-ByTaHXdD.js              0.20 kB │ gzip:  0.18 kB
+dist/assets/financeApi-D9fDXiVs.js              0.45 kB │ gzip:  0.23 kB
+dist/assets/format-HV3Ke86m.js                  0.75 kB │ gzip:  0.36 kB
+dist/assets/miscApi-BeRfJ3df.js                 0.91 kB │ gzip:  0.38 kB
+dist/assets/colors-BNvZJKgE.js                  1.11 kB │ gzip:  0.61 kB
+dist/assets/theme-DuV3vjAe.js                   1.17 kB │ gzip:  0.42 kB
+dist/assets/shoesApi-Dwprg3RR.js                1.26 kB │ gzip:  0.45 kB
+dist/assets/validate-BnisP09J.js                1.52 kB │ gzip:  0.72 kB
+dist/assets/FinanceStrip-DOry0h5z.js            1.86 kB │ gzip:  0.93 kB
+dist/assets/clothesApi-B-VAQebA.js              2.13 kB │ gzip:  0.64 kB
+dist/assets/ChangePasswordPage-BqXn6dxp.js      2.35 kB │ gzip:  0.99 kB
+dist/assets/PublishToggle-mJtehzrp.js           2.58 kB │ gzip:  1.22 kB
+dist/assets/ColorVariantsEditor-kUUOTEWF.js     6.20 kB │ gzip:  2.44 kB
+dist/assets/SignUpPage-BWHUJrcR.js              6.56 kB │ gzip:  2.19 kB
+dist/assets/Reports-Crtc6CQe.js                 7.46 kB │ gzip:  2.20 kB
+dist/assets/ClothingDashboard-BduuXBti.js       8.07 kB │ gzip:  2.42 kB
+dist/assets/RegisterShopPage-D8m-nJcN.js        8.33 kB │ gzip:  2.59 kB
+dist/assets/UsersPage-YFl0pnf2.js               8.70 kB │ gzip:  2.57 kB
+dist/assets/ClothingReports-CHnW5DQZ.js         9.21 kB │ gzip:  2.89 kB
+dist/assets/Products-C83XaCpQ.js                9.48 kB │ gzip:  2.90 kB
+dist/assets/Inventory-DbH06cx4.js              10.19 kB │ gzip:  2.95 kB
+dist/assets/SalesHistory-CnqX9hGE.js           11.32 kB │ gzip:  3.15 kB
+dist/assets/AddEditProduct-BVSbBpcJ.js         11.48 kB │ gzip:  3.56 kB
+dist/assets/AdminDashboard-DQp5ZNA1.js         11.59 kB │ gzip:  3.01 kB
+dist/assets/ClothingInventory-B1ycX-7x.js      13.16 kB │ gzip:  3.81 kB
+dist/assets/ClothingSalesHistory-DNrTFTz7.js   13.70 kB │ gzip:  3.52 kB
+dist/assets/ClothingPOS-DsGoLZQr.js            16.15 kB │ gzip:  4.23 kB
+dist/assets/POS-CNKp8pau.js                    18.60 kB │ gzip:  4.80 kB
+dist/assets/ClothingProducts-0RsVloFX.js       19.14 kB │ gzip:  5.35 kB
+dist/assets/FinancePage-rB7PaulA.js            21.79 kB │ gzip:  5.90 kB
+dist/assets/OnlineOrdersPage-BzseuKy8.js       24.72 kB │ gzip:  7.37 kB
+dist/assets/SuppliersPage-CjBstlG-.js          25.43 kB │ gzip:  6.59 kB
+dist/assets/AiInventoryPage-DAe3J5jq.js        27.15 kB │ gzip:  7.27 kB
+dist/assets/StaffManager-Bw9suyj1.js           27.59 kB │ gzip:  6.88 kB
+dist/assets/index-D3wSTq56.js                 292.49 kB │ gzip: 91.36 kB
+✓ built in 1.09s

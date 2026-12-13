@@ -1,0 +1,7 @@
+GET /api/health | p50 0.7 ms | p95 1.6 ms | max 2.9 ms
+GET /api/public/shops | p50 2.3 ms | p95 3.7 ms | max 7.7 ms
+GET /api/public/shops/:slug/products | p50 3.0 ms | p95 4.0 ms | max 4.8 ms
+GET /api/shoes/products (auth) | p50 4.6 ms | p95 5.4 ms | max 15.1 ms
+GET /api/shoes/sales (auth) | p50 22.3 ms | p95 26.9 ms | max 33.4 ms
+GET /api/finance/monthly (auth) | p50 44.5 ms | p95 57.2 ms | max 64.0 ms
+200 requests, 50 concurrent: 200 OK in 335 ms

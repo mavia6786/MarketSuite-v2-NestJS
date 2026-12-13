@@ -1,0 +1,281 @@
+newman
+
+MarketSuite API (NestJS + MongoDB Atlas)
+
+❏ 1. Auth
+↳ Login (valid) - saves ownerToken
+  POST http://localhost:5055/api/auth/login [200 OK, 2.02kB, 88ms]
+  ✓  status is 200
+  ✓  returns a JWT and the shop
+
+↳ Login (wrong password) -> 401
+  POST http://localhost:5055/api/auth/login [401 Unauthorized, 988B, 75ms]
+  ✓  status is 401
+  ✓  error message
+
+↳ Login (missing field) -> 400
+  POST http://localhost:5055/api/auth/login [400 Bad Request, 1.1kB, 3ms]
+  ✓  status is 400
+  ✓  VALIDATION code
+
+↳ Sign up (weak password) -> 400
+  POST http://localhost:5055/api/auth/register [400 Bad Request, 1kB, 3ms]
+  ✓  status is 400
+
+↳ Sign up (valid) - saves newToken
+  POST http://localhost:5055/api/auth/register [200 OK, 1.74kB, 267ms]
+  ✓  status is 200
+  ✓  Owner without a shop yet
+
+↳ Register shop (invalid phone) -> 400
+  POST http://localhost:5055/api/auth/register-shop [400 Bad Request, 1.04kB, 5ms]
+  ✓  status is 400
+
+↳ Register shop (valid)
+  POST http://localhost:5055/api/auth/register-shop [200 OK, 1.85kB, 12ms]
+  ✓  status is 200
+  ✓  shop gets a public slug
+
+↳ Current user (me)
+  GET http://localhost:5055/api/auth/me [200 OK, 1.77kB, 6ms]
+  ✓  status is 200
+  ✓  has permissions list
+
+❏ 2. Security
+↳ No token -> 401
+  GET http://localhost:5055/api/shoes/products [401 Unauthorized, 949B, 2ms]
+  ✓  status is 401
+
+↳ Invalid token -> 401
+  GET http://localhost:5055/api/shoes/products [401 Unauthorized, 957B, 2ms]
+  ✓  status is 401
+
+↳ Create Cashier user (Owner only)
+  POST http://localhost:5055/api/users [201 Created, 1.14kB, 269ms]
+  ✓  status is 201
+
+↳ Cashier login (temp password)
+  POST http://localhost:5055/api/auth/login [200 OK, 1.69kB, 273ms]
+  ✓  status is 200
+
+↳ Cashier must change password first -> 403
+  GET http://localhost:5055/api/shoes/products [403 Forbidden, 992B, 5ms]
+  ✓  status is 403
+
+↳ Cashier sets own password
+  POST http://localhost:5055/api/auth/change-password [200 OK, 1.72kB, 531ms]
+  ✓  status is 200
+
+↳ Cashier can list products
+  GET http://localhost:5055/api/shoes/products [200 OK, 7.23kB, 6ms]
+  ✓  status is 200
+
+↳ Cashier cannot create product -> 403 (wrong role)
+  POST http://localhost:5055/api/shoes/products [403 Forbidden, 999B, 7ms]
+  ✓  status is 403
+
+↳ Cashier cannot open finance -> 403
+  GET http://localhost:5055/api/finance/monthly?year=2026 [403 Forbidden, 995B, 6ms]
+  ✓  status is 403
+
+↳ Invalid product id -> 400
+  GET http://localhost:5055/api/shoes/products/not-an-id [400 Bad Request, 952B, 4ms]
+  ✓  status is 400
+
+↳ Shoes shop cannot read Clothes API -> 403
+  GET http://localhost:5055/api/clothes/products [403 Forbidden, 959B, 5ms]
+  ✓  status is 403
+
+❏ 3. Products & colour variants
+↳ Create product with 3 colours
+  POST http://localhost:5055/api/shoes/products [201 Created, 1.74kB, 10ms]
+  ✓  status is 201
+  ✓  total stock = 5+4+3
+
+↳ Create product (missing name) -> 400
+  POST http://localhost:5055/api/shoes/products [400 Bad Request, 1.11kB, 5ms]
+  ✓  status is 400
+
+↳ Create product (duplicate colour) -> 400
+  POST http://localhost:5055/api/shoes/products [400 Bad Request, 943B, 5ms]
+  ✓  status is 400
+
+↳ List products
+  GET http://localhost:5055/api/shoes/products [200 OK, 8.08kB, 7ms]
+  ✓  status is 200
+
+↳ Get product by id
+  GET http://localhost:5055/api/shoes/products/6b1e9f160177126b0781cc8d [200 OK, 1.74kB, 7ms]
+  ✓  status is 200
+  ✓  has 3 colours
+
+↳ Set stock of one colour (Blue = 6)
+  PATCH http://localhost:5055/api/shoes/products/6b1e9f160177126b0781cc8d/stock [200 OK, 1.74kB, 8ms]
+  ✓  status is 200
+
+↳ Publish product to the online store
+  PATCH http://localhost:5055/api/shoes/products/6b1e9f160177126b0781cc8d/publish [200 OK, 1.74kB, 6ms]
+  ✓  status is 200
+
+❏ 4. POS sale (bill asks the colour)
+↳ Sale without colour -> 400 COLOR_REQUIRED
+  POST http://localhost:5055/api/shoes/sales [400 Bad Request, 999B, 6ms]
+  ✓  status is 400
+  ✓  COLOR_REQUIRED
+
+↳ Sale more than colour stock -> 400
+  POST http://localhost:5055/api/shoes/sales [400 Bad Request, 997B, 10ms]
+  ✓  status is 400
+
+↳ Sale 2 Yellow (valid)
+  POST http://localhost:5055/api/shoes/sales [201 Created, 1.49kB, 12ms]
+  ✓  status is 201
+  ✓  bill line keeps the colour
+
+↳ Yellow stock went 5 -> 3
+  GET http://localhost:5055/api/shoes/products/6b1e9f160177126b0781cc8d [200 OK, 1.74kB, 7ms]
+  ✓  status is 200
+  ✓  Yellow = 3
+
+↳ Refund the sale (stock back)
+  POST http://localhost:5055/api/shoes/sales/6b1e9f170177126b0781ccbe/refund [200 OK, 1.48kB, 12ms]
+  ✓  status is 200
+
+❏ 5. Public Store API (no login)
+↳ Shop owner: delivery settings (fee 200, free above 10000, 2-4 days)
+  PATCH http://localhost:5055/api/shop/current/delivery [200 OK, 1.4kB, 7ms]
+  ✓  status is 200
+
+↳ List shops
+  GET http://localhost:5055/api/public/shops [200 OK, 2.68kB, 4ms]
+  ✓  status is 200
+  ✓  paginated
+
+↳ Shop detail (with delivery settings)
+  GET http://localhost:5055/api/public/shops/stepup-shoe-store [200 OK, 1.33kB, 3ms]
+  ✓  status is 200
+  ✓  has delivery block
+
+↳ Shop products (colours with own picture)
+  GET http://localhost:5055/api/public/shops/stepup-shoe-store/products [200 OK, 3.01kB, 4ms]
+  ✓  status is 200
+  ✓  never exposes cost price
+
+↳ Unknown shop -> 404
+  GET http://localhost:5055/api/public/shops/no-such-shop-zz [404 Not Found, 1.03kB, 2ms]
+  ✓  status is 404
+
+↳ Place order (missing colour) -> 400
+  POST http://localhost:5055/api/public/shops/stepup-shoe-store/orders [400 Bad Request, 1.06kB, 6ms]
+  ✓  status is 400
+
+↳ Place order (Blue, COD)
+  POST http://localhost:5055/api/public/shops/stepup-shoe-store/orders [201 Created, 1.54kB, 14ms]
+  ✓  status is 201
+  ✓  order number
+
+↳ Track order
+  POST http://localhost:5055/api/public/orders/lookup [200 OK, 1.99kB, 4ms]
+  ✓  status is 200
+  ✓  Pending + can cancel
+
+↳ Track order (wrong phone) -> 404
+  POST http://localhost:5055/api/public/orders/lookup [404 Not Found, 1.06kB, 4ms]
+  ✓  status is 404
+
+❏ 6. Online orders + delivery (shop side)
+↳ Delivery settings (negative fee) -> 400
+  PATCH http://localhost:5055/api/shop/current/delivery [400 Bad Request, 1.05kB, 5ms]
+  ✓  status is 400
+
+↳ List online orders (Active)
+  GET http://localhost:5055/api/online-orders?status=Active [200 OK, 2.26kB, 5ms]
+  ✓  status is 200
+  ✓  our order is listed
+
+↳ Confirm order
+  PATCH http://localhost:5055/api/online-orders/6b1e9f170177126b0781cce1/status [200 OK, 2.26kB, 13ms]
+  ✓  status is 200
+
+↳ Dispatch with rider
+  PATCH http://localhost:5055/api/online-orders/6b1e9f170177126b0781cce1/status [200 OK, 2.47kB, 16ms]
+  ✓  status is 200
+
+↳ Illegal move (Shipped -> Pending) -> 400
+  PATCH http://localhost:5055/api/online-orders/6b1e9f170177126b0781cce1/status [400 Bad Request, 990B, 6ms]
+  ✓  status is 400
+
+↳ Out for delivery
+  PATCH http://localhost:5055/api/online-orders/6b1e9f170177126b0781cce1/status [200 OK, 2.62kB, 10ms]
+  ✓  status is 200
+
+↳ Delivered (creates the COD sale)
+  PATCH http://localhost:5055/api/online-orders/6b1e9f170177126b0781cce1/status [200 OK, 2.79kB, 12ms]
+  ✓  status is 200
+
+❏ 7. Staff, suppliers, finance (validation)
+↳ Add salesman (invalid email) -> 400
+  POST http://localhost:5055/api/shoes/salesmen [400 Bad Request, 1kB, 5ms]
+  ✓  status is 400
+
+↳ Add salesman (valid)
+  POST http://localhost:5055/api/shoes/salesmen [201 Created, 1.15kB, 8ms]
+  ✓  status is 201
+
+↳ Add supplier (invalid phone) -> 400
+  POST http://localhost:5055/api/suppliers [400 Bad Request, 1.04kB, 5ms]
+  ✓  status is 400
+
+↳ Add supplier (valid)
+  POST http://localhost:5055/api/suppliers [201 Created, 1.18kB, 6ms]
+  ✓  status is 201
+
+↳ Add expense (amount 0) -> 400
+  POST http://localhost:5055/api/finance/expenses [400 Bad Request, 1kB, 4ms]
+  ✓  status is 400
+
+↳ Add expense (valid)
+  POST http://localhost:5055/api/finance/expenses [201 Created, 1.13kB, 5ms]
+  ✓  status is 201
+
+↳ Monthly P&L
+  GET http://localhost:5055/api/finance/monthly?year=2026 [200 OK, 4.91kB, 27ms]
+  ✓  status is 200
+
+❏ 8. AI demand forecast
+↳ AI service health
+  GET http://localhost:5055/api/ai-inventory/health [200 OK, 1.03kB, 22ms]
+  ✓  status is 200
+
+↳ 30-day forecast for this shop
+  GET http://localhost:5055/api/ai-inventory/forecast?vertical=Shoes&horizon=30 [200 OK, 36.81kB, 52ms]
+  ✓  status is one of [200, 503]
+
+↳ Other vertical -> 403 SHOP_TYPE_MISMATCH
+  GET http://localhost:5055/api/ai-inventory/forecast?vertical=Clothes [403 Forbidden, 1.03kB, 6ms]
+  ✓  status is 403
+
+❏ 9. Health
+↳ Health
+  GET http://localhost:5055/api/health [200 OK, 903B, 1ms]
+  ✓  status is 200
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                58 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                58 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                 0 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │                75 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 2.5s                                       │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 81.74kB (approx)                          │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 33ms [min: 1ms, max: 531ms, s.d.: 88ms] │
+└────────────────────────────────────────────────────────────────┘
